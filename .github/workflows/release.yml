@@ -1,0 +1,27 @@
+name: Release
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: read
+  id-token: write          # REQUIRED: mints the OIDC token PyPI exchanges
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: release   # must match the PyPI trusted-publisher entry
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # preflight inspects git authorship across all commits
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python -m pip install --upgrade pip build twine pytest httpx
+      - run: python -m pip install -e .
+      - run: python -m pytest tests -q
+      - run: python -m build
+      - run: python -m twine check dist/*
+      # Leak gate. Scans the BUILT artifact, not the source tree — a clean
+      # working tree beside a stale dist/ is how comments shipped twice.
+      # Non-zero exit here must block the publish.
+      - run: python scripts/preflight.py
+      - uses: pypa/gh-action-pypi-publish@release/v1   # no token: OIDC supplies it
