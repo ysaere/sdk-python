@@ -263,7 +263,7 @@ class Ysaere(_Base):
     def classify(self, target: Optional[str] = None, *,
                  candidates: Optional[Iterable[Dict[str, str]]] = None,
                  context: Optional[str] = None) -> Dict[str, Any]:
-        """Entity classification, one response. 10 credits.
+        """Entity classification, one response. 2 credits.
 
         Pass a single `target` (with optional `context`), or a batch of
         `candidates` as `[{"name": ..., "context": ...}, ...]`.
@@ -296,7 +296,7 @@ class Ysaere(_Base):
                       context: Optional[str] = None,
                       sources: Optional[List[str]] = None,
                       file_ids: Optional[List[str]] = None) -> Dict[str, Any]:
-        """Retrieval-grounded brief with citations, one response. 40 credits.
+        """Retrieval-grounded brief with citations, one response. 3 credits.
 
         `sources` is any of `["web", "vault"]`; defaults to `["web"]`. When the
         retrieval turns up too little, the response reports `coverage: "thin"`

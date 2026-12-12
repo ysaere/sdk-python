@@ -25,8 +25,8 @@ print(report.content_hashes)                        # section -> v2:sha512:...
 ```
 
 Get a key at <https://app.ysaere.com/developer/keys>. New accounts start with 150
-free credits — enough to run Angel Intelligence (50) and Angel Deep (90) before
-spending anything.
+free credits — enough to run Angel Intelligence (50) and Angel Deep (90), 140
+credits together, before spending anything.
 
 ## Two shapes of call
 
@@ -42,9 +42,9 @@ report = y.wait(run)                        # blocks until terminal
 `run_id` and nothing to poll:
 
 ```python
-y.classify("Acme Corp")                                   # 10 credits
+y.classify("Acme Corp")                                   # 2 credits
 y.quick_brief("Acme Corp", focus="key risks")             # 20
-y.sourced_brief("Acme Corp", sources=["web", "vault"])    # 40, with citations
+y.sourced_brief("Acme Corp", sources=["web", "vault"])    # 3 credits, with citations
 y.vault_search("cap table")                               #  5, your own files
 ```
 
@@ -55,10 +55,10 @@ y.vault_search("cap table")                               #  5, your own files
 | Method | Endpoint | Credits |
 |---|---|---|
 | `vault_search` | `vault-search` | 5 |
-| `classify` | `classify` | 10 |
+| `classify` | `classify` | 2 |
 | `quick_brief` | `quick-brief` | 20 |
 | `retail_insights` | `retail-insights` | 25 |
-| `sourced_brief` | `sourced-brief` | 40 |
+| `sourced_brief` | `sourced-brief` | 3 |
 | `angel_intelligence` | `angel-report` | 50 |
 | `security_assessment` | `security-scan` | 75 |
 | `retail_insights_deep` | `retail-insights-deep` | 75 |

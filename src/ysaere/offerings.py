@@ -48,13 +48,13 @@ class Offering:
 # Order matches INTEL_CATALOG in the server.
 CATALOG: Tuple[Offering, ...] = (
     # ── sync micro-SKUs: one response, no run_id ──────────────────────────────
-    Offering("classify", 10, None,
+    Offering("classify", 2, None,
              "Sync entity classify on NVIDIA NIM Nano — results in one response.",
              True, sync=True, method="classify"),
     Offering("quick-brief", 20, None,
              "Sync Nemotron quick brief on NVIDIA NIM Super — short JSON triage.",
              True, sync=True, method="quick_brief"),
-    Offering("sourced-brief", 40, None,
+    Offering("sourced-brief", 3, None,
              "Sync Nemotron brief grounded in Exa web (± Vault) retrieval, with citations.",
              True, sync=True, method="sourced_brief"),
     Offering("vault-search", 5, None,
